@@ -1,6 +1,7 @@
 name: release
-# Versión y etiqueta vX.Y.Z cada vez que llega una PR de develop a main, y vuelta de main a develop. Lo hace el
-# workflow reutilizable release-repo.yml de maya_platform, con la GitHub App maya-release (IaC: D62, D68 y D76).
+# Versión 19.0.X.Y.Z (la serie de Odoo y después la nuestra) en el manifiesto y en la etiqueta v19.0.X.Y.Z, cada vez
+# que llega una PR de develop a main, y vuelta de main a develop. La versión del manifiesto no se toca a mano. Lo hace el
+# workflow reutilizable release-repo.yml de maya_platform, con la GitHub App maya-release (IaC: D62, D68, D76 y D77).
 #
 #   - El trabajo se fusiona en develop, con PR y squash; el título, en Conventional Commits.
 #   - Sacar versión es fusionar la PR de develop a main: `feat` sube la menor, `tipo!:` o `BREAKING CHANGE:` la mayor,
@@ -16,14 +17,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Versión X.Y.Z a mano (vacío = la calculada)"
+        description: "Versión 19.0.X.Y.Z a mano (vacío = la calculada)"
         required: false
         default: ""
 
 jobs:
   # No cambiar el nombre del trabajo: protect-main exige la comprobación «release / solo-desde-develop».
   release:
-    uses: Maya-AQSS/maya_platform/.github/workflows/release-repo.yml@f29e41b5d2eb67b3420394e5956225cfae407ed2 # main, 17-12-2026
+    uses: Maya-AQSS/maya_platform/.github/workflows/release-repo.yml@f56ee2e3fbdd6ea25562eb387d53e8656cab8212 # main, 21-12-2026
     permissions:
       contents: read
       pull-requests: read
