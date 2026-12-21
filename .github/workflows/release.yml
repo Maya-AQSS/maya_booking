@@ -1,0 +1,36 @@
+name: release
+# Versión y etiqueta vX.Y.Z cada vez que llega una PR de develop a main, y vuelta de main a develop. Lo hace el
+# workflow reutilizable release-repo.yml de maya_platform, con la GitHub App maya-release (IaC: D62, D68 y D76).
+#
+#   - El trabajo se fusiona en develop, con PR y squash; el título, en Conventional Commits.
+#   - Sacar versión es fusionar la PR de develop a main: `feat` sube la menor, `tipo!:` o `BREAKING CHANGE:` la mayor,
+#     y cualquier otro, el parche.
+#   - A main no se llega desde otra rama: lo comprueba el trabajo «solo-desde-develop».
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión X.Y.Z a mano (vacío = la calculada)"
+        required: false
+        default: ""
+
+jobs:
+  # No cambiar el nombre del trabajo: protect-main exige la comprobación «release / solo-desde-develop».
+  release:
+    uses: Maya-AQSS/maya_platform/.github/workflows/release-repo.yml@f29e41b5d2eb67b3420394e5956225cfae407ed2 # main, 17-12-2026
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      version: ${{ inputs.version || '' }}
+    # Solo existen en el environment maya-release de este repo, que solo se abre en main. Hay que pasarlos por nombre
+    # igualmente: los resuelve el trabajo «version», que declara ese environment.
+    secrets:
+      MAYA_RELEASE_APP_ID: ${{ secrets.MAYA_RELEASE_APP_ID }}
+      MAYA_RELEASE_APP_KEY: ${{ secrets.MAYA_RELEASE_APP_KEY }}
