@@ -1,6 +1,6 @@
 {
     'name': "Maya | Booking",
-    'version': '19.0.1.0',
+    'version': '19.0.1.1.0',
     'description': "Reserva de espacios, apoyos y préstamo de material",
     'long_description': """
         Este módulo permite la reserva de espacios, la solicitud de apoyos y el préstamo de material en la plataforma.
